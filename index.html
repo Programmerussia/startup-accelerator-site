@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Startup Accelerator - investment and grant support</title>
+    <meta
+      name="description"
+      content="Startup Accelerator landing page: support with investment and grant submissions, startup formation, project growth, and promotion."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=PT+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f5f7fb;
+        --ink-muted: #b7c0cf;
+        --accent: #ff8b3d;
+        --accent-deep: #ff5e2a;
+        --mint: #4be0c2;
+        --sand: rgba(255, 139, 61, 0.18);
+        --sky: #1f2d45;
+        --surface: rgba(18, 22, 30, 0.85);
+        --surface-strong: rgba(12, 16, 24, 0.95);
+        --border: rgba(255, 255, 255, 0.12);
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "PT Sans", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: radial-gradient(circle at top left, #222c40 0%, #0f131c 45%),
+          linear-gradient(135deg, #0c0f16 0%, #111826 55%, #1a1f2d 100%);
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: radial-gradient(
+            rgba(255, 255, 255, 0.06) 1px,
+            transparent 1px
+          ),
+          radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 40px 40px, 18px 18px;
+        background-position: 0 0, 10px 10px;
+        opacity: 0.3;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+      }
+
+      .container {
+        width: min(1160px, 92vw);
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 28px 0 0;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .logo {
+        font-family: "Unbounded", "Segoe UI", sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        font-size: 1.15rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 0.95rem;
+        color: var(--ink-muted);
+      }
+
+      .nav-links a {
+        position: relative;
+        padding-bottom: 4px;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 36px;
+        padding: 72px 0 48px;
+        align-items: center;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        box-shadow: var(--shadow);
+      }
+
+      .hero h1 {
+        font-family: "Unbounded", "Segoe UI", sans-serif;
+        font-size: clamp(2.4rem, 3vw, 3.4rem);
+        line-height: 1.1;
+        margin: 18px 0 16px;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+        color: var(--ink-muted);
+        max-width: 540px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 26px;
+      }
+
+      .button {
+        padding: 14px 22px;
+        border-radius: 999px;
+        font-weight: 700;
+        border: 1px solid transparent;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .button.primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+        color: white;
+        box-shadow: 0 12px 24px rgba(226, 78, 35, 0.35);
+      }
+
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--border);
+        color: var(--ink);
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-panel {
+        background: var(--surface);
+        border-radius: 28px;
+        padding: 28px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-panel::after {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(81, 225, 200, 0.2), transparent 70%);
+        right: -60px;
+        top: -40px;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 16px;
+        margin-top: 22px;
+      }
+
+      .stat {
+        padding: 14px;
+        border-radius: 16px;
+        background: var(--surface-strong);
+        border: 1px solid var(--border);
+      }
+
+      .stat strong {
+        font-family: "Unbounded", "Segoe UI", sans-serif;
+        font-size: 1.2rem;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      .section-title h2 {
+        font-family: "Unbounded", "Segoe UI", sans-serif;
+        font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+        margin: 0;
+      }
+
+      .section-title p {
+        color: var(--ink-muted);
+        margin: 0;
+        max-width: 420px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .grid.cols-3 {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 20px;
+        background: var(--surface-strong);
+        border: 1px solid var(--border);
+        box-shadow: 0 18px 32px rgba(0, 0, 0, 0.45);
+        min-height: 180px;
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 1.1rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--ink-muted);
+      }
+
+      .pill {
+        display: inline-flex;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        background: var(--sand);
+        color: #ffb58a;
+        font-weight: 600;
+      }
+
+      .process {
+        display: grid;
+        gap: 16px;
+      }
+
+      .process-step {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        gap: 16px;
+        align-items: start;
+        padding: 18px;
+        border-radius: 18px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .step-num {
+        font-family: "Unbounded", "Segoe UI", sans-serif;
+        font-size: 1.6rem;
+        color: var(--accent-deep);
+      }
+
+      .pricing {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+
+      .pricing-card {
+        padding: 24px;
+        border-radius: 22px;
+        background: var(--surface-strong);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .pricing-card .price {
+        font-family: "Unbounded", "Segoe UI", sans-serif;
+        font-size: 1.5rem;
+        margin: 14px 0 6px;
+      }
+
+      .pricing-card ul {
+        padding-left: 18px;
+        margin: 14px 0 0;
+        color: var(--ink-muted);
+      }
+
+      .cta {
+        padding: 36px;
+        border-radius: 28px;
+        background: linear-gradient(130deg, #1a2536, #1e3c3c);
+        color: white;
+        display: grid;
+        gap: 20px;
+        align-items: center;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+
+      .cta h3 {
+        font-family: "Unbounded", "Segoe UI", sans-serif;
+        margin: 0 0 12px;
+      }
+
+      .cta p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+      }
+
+      input,
+      textarea,
+      select {
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        font-family: "PT Sans", "Segoe UI", sans-serif;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      footer {
+        padding: 40px 0 60px;
+        color: var(--ink-muted);
+        font-size: 0.95rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: reveal 0.9s ease forwards;
+      }
+
+      .reveal.delay-1 {
+        animation-delay: 0.15s;
+      }
+
+      .reveal.delay-2 {
+        animation-delay: 0.3s;
+      }
+
+      .reveal.delay-3 {
+        animation-delay: 0.45s;
+      }
+
+      .reveal.delay-4 {
+        animation-delay: 0.6s;
+      }
+
+      @keyframes reveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .nav-links {
+          display: none;
+        }
+
+        .section-title {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .hero {
+          padding-top: 48px;
+        }
+
+        .cta {
+          padding: 26px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="container nav">
+          <div class="logo">Startup Accelerator</div>
+          <nav class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="container hero">
+          <div class="reveal">
+            <span class="hero-badge">Grants, investments, startup launch</span>
+            <h1>We help startups package ideas, secure funding, and scale.</h1>
+            <p>
+              We guide projects at every stage, from idea packaging to submissions
+              for funds, accelerators, and grant programs. We handle paperwork,
+              interviews, and pitch materials so the team stays focused on product.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#contact">Get a consultation</a>
+              <a class="button secondary" href="#pricing">View engagement models</a>
+            </div>
+          </div>
+          <div class="hero-panel reveal delay-2">
+            <div class="pill">Support from application to contract</div>
+            <div class="hero-stats">
+              <div class="stat">
+                <strong>120+</strong>
+                <div>submissions delivered</div>
+              </div>
+              <div class="stat">
+                <strong>58%</strong>
+                <div>average funding conversion</div>
+              </div>
+              <div class="stat">
+                <strong>14</strong>
+                <div>industry tracks covered</div>
+              </div>
+            </div>
+            <p style="margin-top: 18px; color: var(--ink-muted);">
+              A dedicated project manager handles communication with grantors,
+              investors, and expert panels.
+            </p>
+          </div>
+        </section>
+
+        <section id="services">
+          <div class="container">
+            <div class="section-title">
+              <h2>Services</h2>
+              <p>
+                Consulting, growth, and packaging are tailored to your startup stage.
+              </p>
+            </div>
+            <div class="grid cols-3">
+              <div class="card reveal">
+                <h3>Consulting and strategy</h3>
+                <p>Assess the idea, market, and traction, then build a funding roadmap.</p>
+              </div>
+              <div class="card reveal delay-1">
+                <h3>Project growth</h3>
+                <p>Help shape the team, metrics, and a clear growth plan.</p>
+              </div>
+              <div class="card reveal delay-2">
+                <h3>Document submission</h3>
+                <p>Prepare applications, the financial model, and required documents.</p>
+              </div>
+              <div class="card reveal delay-3">
+                <h3>Interview preparation</h3>
+                <p>Pitch coaching, expert rehearsals, and review of committee questions.</p>
+              </div>
+              <div class="card reveal delay-4">
+                <h3>Pitch deck creation</h3>
+                <p>Visual storytelling, financials, and product narrative.</p>
+              </div>
+              <div class="card reveal delay-2">
+                <h3>Project development</h3>
+                <p>Design the MVP, prioritize the roadmap, and support launch.</p>
+              </div>
+              <div class="card reveal delay-3">
+                <h3>Startup setup</h3>
+                <p>Legal incorporation, company structure, and partner terms.</p>
+              </div>
+              <div class="card reveal delay-1">
+                <h3>Promotion and PR</h3>
+                <p>Media strategy, partner outreach, and demo day preparation.</p>
+              </div>
+              <div class="card reveal">
+                <h3>Post-grant support</h3>
+                <p>Reporting, KPI tracking, and preparation for the next round.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="process">
+          <div class="container">
+            <div class="section-title">
+              <h2>How we work</h2>
+              <p>A transparent process with clear status updates and document readiness.</p>
+            </div>
+            <div class="process">
+              <div class="process-step reveal">
+                <div class="step-num">01</div>
+                <div>
+                  <h3>Project diagnostic</h3>
+                  <p>Review product readiness, team setup, IP, and financial model.</p>
+                </div>
+              </div>
+              <div class="process-step reveal delay-1">
+                <div class="step-num">02</div>
+                <div>
+                  <h3>Materials preparation</h3>
+                  <p>Assemble the document set, pitch deck, and legal packaging.</p>
+                </div>
+              </div>
+              <div class="process-step reveal delay-2">
+                <div class="step-num">03</div>
+                <div>
+                  <h3>Submission and support</h3>
+                  <p>Handle negotiations and respond to expert and fund requests.</p>
+                </div>
+              </div>
+              <div class="process-step reveal delay-3">
+                <div class="step-num">04</div>
+                <div>
+                  <h3>Growth after funding</h3>
+                  <p>Support reporting, hiring, and the next stage of scaling.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="pricing">
+          <div class="container">
+            <div class="section-title">
+              <h2>Payment models</h2>
+              <p>Pricing depends on the service scope and startup stage.</p>
+            </div>
+            <div class="pricing">
+              <div class="pricing-card reveal">
+                <span class="pill">Success fee</span>
+                <div class="price">3-7% of raised amount</div>
+                <p>Best for grants and investments with clear metrics.</p>
+                <ul>
+                  <li>Pay only on success</li>
+                  <li>Transparent reporting</li>
+                  <li>Support through contract</li>
+                </ul>
+              </div>
+              <div class="pricing-card reveal delay-1">
+                <span class="pill">Equity partnership</span>
+                <div class="price">7-15% equity</div>
+                <p>For long-term partnership and strategic growth.</p>
+                <ul>
+                  <li>Deep product involvement</li>
+                  <li>6-12 months of support</li>
+                  <li>Team and operations building</li>
+                </ul>
+              </div>
+              <div class="pricing-card reveal delay-2">
+                <span class="pill">Fixed fee</span>
+                <div class="price">from 1.000 EUR</div>
+                <p>One-off services: application package or pitch deck.</p>
+                <ul>
+                  <li>Stage-based payments</li>
+                  <li>Clear deadlines</li>
+                  <li>Ready-to-use templates</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="container">
+            <div class="section-title">
+              <h2>Why teams choose us</h2>
+              <p>We know fund requirements and translate ideas into investor language.</p>
+            </div>
+            <div class="grid cols-3">
+              <div class="card reveal">
+                <h3>Expert team</h3>
+                <p>Finance, legal, and product specialists work as one team.</p>
+              </div>
+              <div class="card reveal delay-1">
+                <h3>Up-to-date templates</h3>
+                <p>Documents and decks meet the latest program requirements.</p>
+              </div>
+              <div class="card reveal delay-2">
+                <h3>Post-deal support</h3>
+                <p>Maintain delivery discipline and help you scale.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="container">
+          <div class="cta" id="contact">
+            <div>
+              <h3>Ready to apply for funding?</h3>
+              <p>
+                Leave a request and we will respond within 24 hours, assess the
+                potential, and propose the best engagement model.
+              </p>
+            </div>
+            <form>
+              <input type="text" name="name" placeholder="Name and company" required />
+              <input type="email" name="email" placeholder="Contact email" required />
+              <select name="stage" required>
+                <option value="">Project stage</option>
+                <option>Idea</option>
+                <option>MVP</option>
+                <option>Market and sales</option>
+                <option>Growth and scale</option>
+              </select>
+              <textarea name="details" placeholder="Project summary"></textarea>
+              <button class="button primary" type="submit">Send request</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="container footer-grid">
+          <div>
+            <div class="logo">Startup Accelerator</div>
+            <p>Startup support from idea to funding.</p>
+          </div>
+          <div>
+            <strong>Contact</strong>
+            <p>hello@startup-accelerator.eu</p>
+            <p>+49 30 1234 5678</p>
+          </div>
+          <div>
+            <strong>Focus</strong>
+            <p>Grants / Investments / Accelerators</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
